@@ -265,3 +265,146 @@
         <a href="#realisations">Réalisations</a>
         <a href="#contact">Contact</a>
         <a class="btn btn-primary" href="tel:+33678971183">06 78 97 11 83</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="banner">
+          <img src="images/logo-bandeau.jpg" alt="Bandeau SD MULTI SERVICES 47" />
+        </div>
+        <div class="badge">Secteur Agen • Limite 30 km</div>
+        <h1>Un seul artisan pour vos travaux en Lot-et-Garonne.</h1>
+        <p>
+          Électricité, entretien de parcs et jardins, pose et entretien de climatisation, homme toutes mains.
+          <strong>Devis gratuits et réalisés directement par moi, sans intermédiaire.</strong>
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+33678971183">Appeler : 06 78 97 11 83</a>
+          <a class="btn btn-ghost" href="mailto:sdmultiservices47@gmail.com">sdmultiservices47@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Services</h2>
+        <p class="section-sub">Intervention rapide et soignée autour d’Agen (rayon de 30 km).</p>
+        <div class="grid-services">
+          <article class="card">
+            <h3>Électricité</h3>
+            <p>Dépannage, mise aux normes, tableaux, prises, éclairage intérieur et extérieur.</p>
+          </article>
+          <article class="card">
+            <h3>Parcs &amp; jardins</h3>
+            <p>Tonte, taille de haies, débroussaillage, remise en état et entretien régulier.</p>
+          </article>
+          <article class="card">
+            <h3>Climatisation</h3>
+            <p>Pose, mise en service et entretien avec attestation de capacité aux fluides frigorigènes.</p>
+          </article>
+          <article class="card">
+            <h3>Homme toutes mains</h3>
+            <p>Petits travaux du quotidien, pose, réparations et finitions pour particuliers et pros.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="realisations">
+      <div class="container">
+        <h2>Réalisations</h2>
+        <p class="section-sub">Aperçu de chantiers récents (photos et vidéos).</p>
+
+        <div class="filters" role="tablist" aria-label="Filtrer les réalisations">
+          <button class="filter-btn active" data-filter="all" type="button">Tout</button>
+          <button class="filter-btn" data-filter="electricite" type="button">Électricité</button>
+          <button class="filter-btn" data-filter="jardins" type="button">Parcs &amp; jardins</button>
+          <button class="filter-btn" data-filter="clim" type="button">Climatisation</button>
+          <button class="filter-btn" data-filter="multi" type="button">Toutes mains</button>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Contact direct &amp; devis gratuit</h2>
+            <p class="section-sub" style="margin-bottom: 0;">
+              Pas de formulaire en ligne : échangez directement avec l’artisan pour vos besoins sur le secteur d’Agen (30 km).
+            </p>
+          </div>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="tel:+33678971183">Téléphoner : 06 78 97 11 83</a>
+            <a class="btn btn-ghost" href="mailto:sdmultiservices47@gmail.com">Envoyer un e-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container legal">
+      <strong>SD MULTI SERVICES 47</strong>
+      <span>Auto-entrepreneur • SIRET : 941 905 861 • RC Pro : à compléter</span>
+      <span>Zone d’intervention : secteur Agen (limite 30 km) • Tél. : 06 78 97 11 83 • E-mail : sdmultiservices47@gmail.com</span>
+    </div>
+  </footer>
+
+  <script>
+    const REALISATIONS = [
+      { type: "image", cat: "clim", label: "Climatisation", title: "Installation climatisation murale", src: "images/598.jpg" },
+      { type: "image", cat: "jardins", label: "Parcs & jardins", title: "Entretien et taille d’espaces verts", src: "images/82.jpg" },
+      { type: "image", cat: "electricite", label: "Électricité", title: "Tableau électrique et câblage", src: "images/379.jpg" },
+      { type: "image", cat: "multi", label: "Toutes mains", title: "Remise en état intérieure", src: "images/295.jpg" },
+      { type: "image", cat: "clim", label: "Climatisation", title: "Contrôle et maintenance circuit", src: "images/219.jpg" },
+      { type: "image", cat: "jardins", label: "Parcs & jardins", title: "Débroussaillage et nettoyage", src: "images/376.jpg" },
+      { type: "image", cat: "electricite", label: "Électricité", title: "Éclairage et appareillage", src: "images/222.jpg" },
+      { type: "image", cat: "multi", label: "Toutes mains", title: "Pose et ajustements divers", src: "images/63.jpg" },
+      { type: "image", cat: "jardins", label: "Parcs & jardins", title: "Préparation de terrain", src: "images/491.jpg" },
+      { type: "image", cat: "electricite", label: "Électricité", title: "Sécurisation installation", src: "images/618.jpg" }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    function renderGallery(filter) {
+      gallery.innerHTML = "";
+      const list = filter === "all" ? REALISATIONS : REALISATIONS.filter(item => item.cat === filter);
+
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "item";
+
+        const media = item.type === "video"
+          ? `<video src="${item.src}" controls preload="metadata"></video>`
+          : `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
+
+        card.innerHTML = `
+          ${media}
+          <div class="item-body">
+            <span class="item-cat">${item.label}</span>
+            <h3 class="item-title">${item.title}</h3>
+          </div>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    renderGallery("all");
+  </script>
+</body>
+</html>
